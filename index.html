@@ -142,6 +142,9 @@ body.reading{overflow:hidden}
 .total-track{margin-top:10px;width:100%;min-width:200px}
 .tgt.bad{border-color:var(--over);outline:1px solid var(--over)}
 .tgt{width:8ch}
+.r-time small.tot{margin-top:3px;font-weight:600;color:var(--fg)}
+.r-time.over small.tot{color:var(--fg)}
+.r-time small.tot.over,.r-time.over small.tot.over{color:var(--over)}
 </style>
 
 </head>
@@ -518,6 +521,10 @@ body.reading{overflow:hidden}
     var sm=document.createElement('small');
     sm.textContent=tg>0?(e>tg?'перебор +'+fmtShort(e-tg):'из '+fmtShort(tg)+' · осталось '+fmtShort(tg-e+999)):'без плана';
     el.appendChild(sm);el.classList.toggle('over',tg>0&&e>tg);
+    var tot=totalMs(),sum=state.slides.reduce(function(a,x){return a+(x.target||0)},0),plan=state.totalTarget>0?state.totalTarget:sum;
+    var tt=document.createElement('small');tt.className='tot'+(plan>0&&tot>plan?' over':'');
+    tt.textContent='Всё выступление '+fmtShort(tot)+(plan>0?' из '+fmtShort(plan):'');
+    el.appendChild(tt);
     var sbn=R('r-stm'),run=!!state.sa&&state.sa.id===g.id&&state.sa.k===rd.k;
     sbn.textContent=(run?'❚❚ ':'▶ ')+'Слайд '+fmtShort(slideEl(g,rd.k));sbn.className=run?'primary':'';
   }
